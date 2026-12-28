@@ -5,7 +5,8 @@
   "description": "Explore the bonus room and compare eight rugs.",
   "start_url": "./",
   "scope": "./",
-  "display": "standalone",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
   "background_color": "#202823",
   "theme_color": "#202823",
   "icons": [

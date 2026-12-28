@@ -1,11 +1,8 @@
 * { box-sizing: border-box; }
 :root { color-scheme: dark; font-family: system-ui, sans-serif; background: #202823; color: #f3efe6; }
-body { margin: 0; }
-main { width: min(100%, 1400px); margin: auto; padding: 14px clamp(12px, 2vw, 28px) 12px; }
-header { display: flex; align-items: baseline; gap: 14px; margin: 0 0 10px; }
-h1 { font: 400 clamp(25px, 4vw, 37px)/1 Georgia, serif; margin: 0; }
-header p, .instructions { color: #d2d8ce; margin: 0; font-size: 14px; }
-.viewer { position: relative; overflow: hidden; height: clamp(340px, 73dvh, 810px); background: #37423a; border-radius: 14px; isolation: isolate; }
+body { margin: 0; overflow: hidden; }
+main { position: relative; height: 100vh; height: 100dvh; width: 100%; }
+.viewer { position: absolute; inset: 0; overflow: hidden; background: #37423a; isolation: isolate; }
 #room { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 #room:active { cursor: grabbing; }
 #room.curtain-hover { cursor: pointer; }
@@ -15,17 +12,15 @@ header p, .instructions { color: #d2d8ce; margin: 0; font-size: 14px; }
 .dot { pointer-events: auto; position: absolute; border-radius: 50%; width: 30px; height: 30px; transform: translate(-50%, -50%); cursor: pointer;
   background: radial-gradient(circle, #000 0 59%, #fff 61% 82%, #000 84% 92%, #fff 94% 100%); }
 .dot::after { content: ""; position: absolute; inset: -7px; border-radius: 50%; }
-.movement { position: absolute; left: 12px; bottom: 12px; display: grid; grid-template-columns: repeat(3, 44px); gap: 5px; touch-action: none; }
+.movement { position: absolute; left: max(12px, env(safe-area-inset-left)); bottom: calc(78px + env(safe-area-inset-bottom)); display: grid; grid-template-columns: repeat(3, 44px); gap: 5px; touch-action: none; }
 .movement button { height: 44px; border: 1px solid #e7ead29c; border-radius: 9px; background: #1c2625dc; color: white; font: 22px system-ui; touch-action: none; user-select: none; }
 .movement button:active { background: #4a6557; }
 .movement button:first-child { grid-column: 2; }
 .movement button:nth-child(2) { grid-column: 1; }
-.controls { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 12px; padding: 12px 0 8px; }
-label { display: grid; gap: 4px; font-size: 13px; color: #e2e5db; }
-select { width: 100%; min-height: 44px; font: 16px system-ui; background: #303e35; border: 1px solid #63766a; border-radius: 8px; padding: 6px 8px; color: #fff; }
-.height-ribbon { position: absolute; right: 0; top: 50%; transform: translateY(-50%); width: 44px; height: clamp(94px, 20dvh, 132px); }
+.controls { position: absolute; z-index: 1; bottom: max(10px, env(safe-area-inset-bottom)); left: max(12px, env(safe-area-inset-left)); right: max(12px, env(safe-area-inset-right)); max-width: 640px; display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: 10px; }
+label { display: grid; gap: 2px; font-size: 13px; color: #fff; text-shadow: 0 1px 3px #000, 0 1px 4px #000; }
+select { width: 100%; min-height: 42px; font: 16px system-ui; background: #27352df2; border: 1px solid #829184; border-radius: 8px; padding: 6px 8px; color: #fff; }
+.height-ribbon { position: absolute; right: env(safe-area-inset-right); top: 50%; transform: translateY(-50%); width: 44px; height: clamp(94px, 20dvh, 132px); }
 .height-ribbon::before { content: ""; position: absolute; inset: 0 11px 0 auto; width: 5px; border-radius: 99px; background: #26302b8c; box-shadow: 0 0 0 1px #fff6; pointer-events: none; }
 .height-ribbon:focus-within::before { background: #26302bd9; box-shadow: 0 0 0 1px #fffc; }
 .height-ribbon input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; writing-mode: vertical-lr; direction: rtl; touch-action: none; cursor: ns-resize; }
-@media (max-width: 620px) and (orientation: portrait) { .viewer { height: clamp(350px, 64dvh, 650px); } }
-@media (max-height: 480px) and (orientation: landscape) { .viewer { height: 72dvh; min-height: 230px; } }
