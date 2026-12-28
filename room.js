@@ -8,7 +8,7 @@ const viewSelect = document.querySelector('#view');
 const heightControl = document.querySelector('#height');
 const radians = Math.PI / 180;
 if ('serviceWorker' in navigator) {
-  navigator.serviceWorker.register('sw.js').catch(error => console.warn('Install support could not start.', error));
+  navigator.serviceWorker.register('sw.js?v=measurements-nav').catch(error => console.warn('Install support could not start.', error));
 }
 const clamp = (n, low, high) => Math.min(high, Math.max(low, n));
 const dot = (a, b) => a[0]*b[0] + a[1]*b[1] + a[2]*b[2];
