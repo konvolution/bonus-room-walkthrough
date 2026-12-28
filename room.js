@@ -7,6 +7,29 @@ const rugSelect = document.querySelector('#rug');
 const viewSelect = document.querySelector('#view');
 const heightControl = document.querySelector('#height');
 const radians = Math.PI / 180;
+const viewport = window.visualViewport;
+
+function fitVisibleViewport() {
+  const root = document.documentElement.style;
+  root.setProperty('--viewport-height', `${viewport?.height ?? innerHeight}px`);
+  root.setProperty('--viewport-width', `${viewport?.width ?? innerWidth}px`);
+  root.setProperty('--viewport-top', `${viewport?.offsetTop ?? 0}px`);
+  root.setProperty('--viewport-left', `${viewport?.offsetLeft ?? 0}px`);
+}
+
+// A scrolling measurements page can leave Safari's visible viewport shorter
+// than the layout viewport when the walkthrough returns from browser history.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+addEventListener('pageshow', () => {
+  scrollTo(0, 0);
+  fitVisibleViewport();
+  requestAnimationFrame(fitVisibleViewport);
+});
+addEventListener('resize', fitVisibleViewport);
+viewport?.addEventListener('resize', fitVisibleViewport);
+viewport?.addEventListener('scroll', fitVisibleViewport);
+fitVisibleViewport();
+
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('sw.js?v=measurements-nav').catch(error => console.warn('Install support could not start.', error));
 }
