@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#202823">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/room-apple-180.png">
+<link rel="icon" href="icons/room-192.png" type="image/png">
+<title>Bonus room walkthrough</title>
+<link rel="stylesheet" href="room.css?v=curtain-ribbon">
+<script type="module" src="room.js?v=curtain-ribbon"></script>
+</head>
+<body>
+<main>
+  <header><h1>Bonus room</h1><p>Walkthrough</p></header>
+  <section class="viewer" aria-label="Interactive room">
+    <canvas id="room" aria-label="3D view of the bonus room" tabindex="0"></canvas>
+    <div id="links"></div>
+    <div id="status" role="status">Loading the room…</div>
+    <div class="movement" aria-label="Walk controls">
+      <button data-move="up" aria-label="Walk forward">↑</button>
+      <button data-move="left" aria-label="Step left">←</button>
+      <button data-move="down" aria-label="Walk backward">↓</button>
+      <button data-move="right" aria-label="Step right">→</button>
+    </div>
+    <div class="height-ribbon">
+      <input id="height" aria-label="Eye height" type="range" min="35" max="76" step="1" value="61" disabled>
+    </div>
+  </section>
+  <div class="controls">
+    <label>Rug <select id="rug" disabled></select></label>
+    <label>View <select id="view" disabled></select></label>
+  </div>
+  <p class="instructions">Drag to look around. Walk with the arrows or W A S D. Tap the curtains to open or close them. Use the right-hand slider to change eye height. Hover or tap a linked item to reveal its product dot.</p>
+</main>
+</body>
+</html>
